@@ -39,7 +39,7 @@ jobs:
 
   deploy:
     needs: collect-rtd
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
 
     env:
@@ -65,7 +65,10 @@ jobs:
 
       - run: npm ci
 
-      - run: python -m oss_impact_dashboard.cli validate-project --project "$DEPLOY_PROJECT"
+      - name: Validate project
+        run: |
+          python -m oss_impact_dashboard.cli validate-project \
+            --project "$DEPLOY_PROJECT"
 
       - name: Restore Read the Docs cache
         run: |
@@ -85,9 +88,10 @@ jobs:
 
           git fetch origin gh-pages --depth=1
 
-          git show "origin/gh-pages:metrics-history.json" > metrics-history.json 2>/dev/null || \
-            printf '{"schema_version":1,"snapshots":[]}\n' > metrics-history.json
-
+          for path in metrics-history.json; do
+            git show "origin/gh-pages:$path" > "$path" 2>/dev/null || \
+              printf '{"schema_version":1,"snapshots":[]}\n' > "$path"
+          done
       - name: Build site artifact
         run: npm run build:site -- --projects "$DEPLOY_PROJECT"
         env:
@@ -98,11 +102,7 @@ jobs:
           GOATCOUNTER_API_KEY_MOLE_LOCAL: ${{ secrets.GOATCOUNTER_API_KEY_MOLE_LOCAL }}
 
       - name: Validate production dataset
-        run: |
-          python -m oss_impact_dashboard.cli validate-dataset \
-            --project "$DEPLOY_PROJECT" \
-            --dataset web/public/data/dashboard.json \
-            --production
+        run: python -m oss_impact_dashboard.cli validate-dataset --project "$DEPLOY_PROJECT" --dataset web/public/data/dashboard.json --production
 
       - name: Append newest snapshot
         run: |
@@ -113,22 +113,12 @@ jobs:
 
       - name: Rebuild site with updated snapshot history
         run: npm run build:ui -- --projects "$DEPLOY_PROJECT"
-        env:
-          GH_PAT_MOLE: ${{ secrets.GH_PAT_MOLE }}
-          GH_PAT_MOLE_LOCAL: ${{ secrets.GH_PAT_MOLE_LOCAL }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GOATCOUNTER_API_KEY_MOLE: ${{ secrets.GOATCOUNTER_API_KEY_MOLE }}
-          GOATCOUNTER_API_KEY_MOLE_LOCAL: ${{ secrets.GOATCOUNTER_API_KEY_MOLE_LOCAL }}
-
+    
       - name: Validate rebuilt production dataset
-        run: |
-          python -m oss_impact_dashboard.cli validate-dataset \
-            --project "$DEPLOY_PROJECT" \
-            --dataset web/public/data/dashboard.json \
-            --production
+        run: python -m oss_impact_dashboard.cli validate-dataset --project "$DEPLOY_PROJECT" --dataset web/public/data/dashboard.json --production
 
       - name: Copy updated snapshot history
-        run: cp "$HISTORY_PATH" dist/
+        run: cp metrics-history.json dist/
 
       - name: Restore existing PDF report
         run: |
@@ -142,7 +132,7 @@ jobs:
 
           mkdir -p .gh-pages-report
 
-          git fetch origin gh-pages --depth=1 || true
+          git fetch origin gh-pages --depth=1
 
           git show "origin/gh-pages:reports/latest.pdf" \
             > .gh-pages-report/latest.pdf 2>/dev/null || true
@@ -157,16 +147,13 @@ jobs:
             "$REPORT_ENVIRONMENT"
 
       - name: Write deployment marker
-        run: |
-          node scripts/deployment-marker.mjs \
-            dist \
-            "${{ github.run_id }}-${{ github.run_attempt }}" \
-            "${{ github.sha }}" \
-            "$WORKFLOW_STARTED_AT"
+        run: node scripts/deployment-marker.mjs dist "${{ github.run_id }}-${{ github.run_attempt }}" "${{ github.sha }}" "$WORKFLOW_STARTED_AT"
 
-      - run: touch dist/.nojekyll
+      - name: Add nojekyll marker
+        run: touch dist/.nojekyll
 
       - name: Deploy to gh-pages
+        if: github.ref == 'refs/heads/main'
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: gh-pages
@@ -178,6 +165,7 @@ jobs:
             rtd-cache/
 
       - name: Post-deployment smoke
+        if: github.ref == 'refs/heads/main'
         run: |
           REPORT_PROJECT_ID="$(python -m oss_impact_dashboard.cli project-info \
             --project "$DEPLOY_PROJECT" \
