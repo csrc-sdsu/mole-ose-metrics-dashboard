@@ -201,7 +201,8 @@ class GoatCounterClient:
                     continue
                 reason = _http_status_reason(error.code)
                 raise GoatCounterAPIError(
-                    f"GoatCounter API request failed with HTTP {error.code}: {reason}",
+                    f"GoatCounter API request failed with HTTP {error.code}: "
+                    f"{reason} (endpoint={endpoint})",
                     endpoint=endpoint,
                     http_status=error.code,
                     requests_used=self.requests_used,
