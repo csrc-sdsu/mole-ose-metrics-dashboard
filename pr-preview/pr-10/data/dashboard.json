@@ -1,0 +1,308 @@
+{
+  "adoption": {
+    "available": false,
+    "registries": [],
+    "total_downloads": null
+  },
+  "community_standards": {
+    "available": false,
+    "checks": [],
+    "compliance_score": null,
+    "message": "Community standards data not collected."
+  },
+  "contributors": {},
+  "documentation_analytics": {
+    "collected_at": null,
+    "limitations": [
+      "Search queries are intentionally not collected.",
+      "Counts use GoatCounter's privacy-aware visitor model."
+    ],
+    "message": "Documentation analytics access is not configured.",
+    "no_result_search_count": null,
+    "not_found_count": null,
+    "not_found_pages": [],
+    "page_hit_count": null,
+    "popular_pages": [],
+    "provider": "goatcounter",
+    "reporting_period": {
+      "end": "2026-12-08T00:00:00Z",
+      "start": "2025-12-13T00:00:00Z"
+    },
+    "requests_used": 0,
+    "search_count": null,
+    "status": "unavailable",
+    "top_referrers": [],
+    "trend": [],
+    "visitor_count": null
+  },
+  "generated_at": "2026-12-08T00:36:05.729051Z",
+  "github_actions": {},
+  "github_activity": {},
+  "github_governance": {},
+  "github_security": {},
+  "github_traffic": {},
+  "impact": {
+    "openalex": {},
+    "zenodo": {}
+  },
+  "items": [],
+  "metric_definitions": {
+    "adoption_found_count": "Number of package registries where the project is registered.",
+    "bus_factor": "Minimum number of contributors whose departure would leave >50% of contributions uncovered.",
+    "change_request_closure_ratio": "PRs merged divided by (merged + closed-unmerged + open-beyond-threshold).",
+    "community_standards_compliance_score": "Fraction of expected community standard files present in the repository.",
+    "documentation_not_found_count": "Documentation 404 events grouped by normalized path.",
+    "documentation_search_count": "Documentation search events without raw query text.",
+    "documentation_visitors": "Aggregate documentation visitors from the configured documentation analytics provider.",
+    "forks": "GitHub repository fork count.",
+    "github_actions_success_rate": "Completed successful workflow runs divided by completed runs.",
+    "github_activity_weekly_commits": "Weekly commit counts from GitHub repository statistics.",
+    "github_commits_last_4w": "Total commits in the last four weeks from GitHub statistics.",
+    "github_commits_last_52w": "Total commits in the last 52 weeks from GitHub statistics.",
+    "github_governance_health_percentage": "GitHub community profile health percentage when available.",
+    "github_open_security_alerts": "Aggregate count of open code scanning, Dependabot, and secret scanning alerts.",
+    "github_traffic_clones": "GitHub repository clone events over the last 14 days.",
+    "github_traffic_clones_unique": "Unique cloners of the GitHub repository over 14 days.",
+    "github_traffic_views": "GitHub repository page views over the last 14 days.",
+    "github_traffic_views_unique": "Unique visitors to the GitHub repository over 14 days.",
+    "label_group_backlog": "Open backlog deduplicated within each configured label section.",
+    "label_median_close_days": "Median days to close or merge for items carrying this label.",
+    "label_throughput": "Issues and pull requests opened or closed in the reporting period by label.",
+    "median_bug_close_days": "Median days from bug-labeled issue creation to close.",
+    "median_first_response_days": "Median days until the first issue or PR comment by someone other than the author.",
+    "median_first_review_days": "Median days until the first pull-request review by someone other than the author.",
+    "median_issue_close_days": "Median days from issue creation to close.",
+    "median_pr_merge_days": "Median days from pull request creation to merge.",
+    "newcomer_funnel": "First-time PR authors in the default period and how many had their PR merged.",
+    "open_over_threshold_items": "Open issues and pull requests older than reporting.stale_days.",
+    "openssf_score": "OpenSSF Scorecard aggregate security score (0-10, higher is better).",
+    "readthedocs_no_result_searches": "Documentation search queries that returned zero results.",
+    "release_asset_downloads": "GitHub release asset downloads, excluding generated source archives.",
+    "release_cadence_stddev_days": "Standard deviation of release intervals in days. Lower means more consistent cadence.",
+    "stale_items": "Open items older than reporting.stale_days.",
+    "stars": "GitHub repository star count.",
+    "untriaged_items": "Open issues or pull requests with no labels.",
+    "watchers": "GitHub repository watcher (subscriber) count."
+  },
+  "operations": {
+    "items": [],
+    "label_metrics": [],
+    "queues": {},
+    "summary": {},
+    "trends": {}
+  },
+  "project": {
+    "citation_url": "https://github.com/your-org/your-repo/blob/main/CITATION.cff",
+    "documentation_url": "https://docs.example.org/",
+    "environment": "development",
+    "id": "example",
+    "name": "Example Project",
+    "repository": "your-org/your-repo",
+    "repository_url": "https://github.com/your-org/your-repo"
+  },
+  "readthedocs": {},
+  "releases": {},
+  "reporting_period": {
+    "default_period_months": 12,
+    "freshness_warning_hours": 48,
+    "periods": {},
+    "stale_days": 90
+  },
+  "repository_metadata": {
+    "created_at": null,
+    "default_branch": null,
+    "forks": null,
+    "language": null,
+    "license": null,
+    "network_count": null,
+    "open_issues_count": null,
+    "pushed_at": null,
+    "size": null,
+    "stars": null,
+    "topics": [],
+    "updated_at": null,
+    "watchers": null
+  },
+  "schema_version": 5,
+  "security": {
+    "available": false,
+    "checks": [],
+    "cii_badge_level": null,
+    "message": "OpenSSF Scorecard data not available for this repository.",
+    "score": null
+  },
+  "snapshots": {
+    "history": {
+      "schema_version": 1,
+      "snapshots": []
+    },
+    "trends": {
+      "adoption_found_count": [],
+      "bus_factor": [],
+      "change_request_closure_ratio": [],
+      "citation_count": [],
+      "community_standards_compliance_score": [],
+      "dates": [],
+      "documentation_no_result_search_count": [],
+      "documentation_not_found_count": [],
+      "documentation_page_hits": [],
+      "documentation_search_count": [],
+      "documentation_visitors": [],
+      "forks": [],
+      "github_commits_last_52w": [],
+      "github_open_security_alerts": [],
+      "github_traffic_clones": [],
+      "github_traffic_views": [],
+      "median_bug_close_days": [],
+      "newcomer_first_pr_authors": [],
+      "newcomer_first_pr_merged": [],
+      "openssf_score": [],
+      "readthedocs_views": [],
+      "release_cadence_stddev_days": [],
+      "stars": [],
+      "watchers": [],
+      "zenodo_downloads": []
+    }
+  },
+  "source_status": {
+    "community_standards": {
+      "last_updated": "2026-12-08T00:36:09.095232Z",
+      "limitation": "Enable sources.community_standards to collect this source.",
+      "message": "Access not configured",
+      "source_url": "https://github.com/your-org/your-repo/community",
+      "status": "unavailable"
+    },
+    "documentation_analytics": {
+      "last_updated": "2026-12-08T00:36:08.900861Z",
+      "limitation": "Enable documentation_analytics with provider goatcounter.",
+      "message": "Documentation analytics access is not configured.",
+      "status": "unavailable"
+    },
+    "engagement": {
+      "last_updated": "2026-12-08T00:36:09.095270Z",
+      "limitation": null,
+      "message": "Issue comment or PR review data was not collected.",
+      "status": "unavailable"
+    },
+    "github": {
+      "authenticated": false,
+      "last_updated": "2026-12-08T00:36:08.900738Z",
+      "limitation": "Uses public GitHub repository, issue, pull request, release and contributor APIs. Some historic label and reopen events may be unavailable.",
+      "message": "GitHub API request failed: 403 https://api.github.com/repos/your-org/your-repo\n{\"message\":\"API rate limit exceeded for 3.42.157.119. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"documentation_url\":\"https://docs.github.com/rest/overview/resources-in-the-rest-api#rate-limiting\"}\n",
+      "rate_limit_remaining": null,
+      "requests_used": null,
+      "review_collection_error": null,
+      "source_url": "https://github.com/your-org/your-repo",
+      "status": "error"
+    },
+    "github_actions": {
+      "last_updated": "2026-12-08T00:36:08.900791Z",
+      "limitation": "Requires Actions read permissions and an authenticated token.",
+      "message": "Access not configured",
+      "source_url": "https://api.github.com/repos/your-org/your-repo/actions/runs",
+      "status": "unavailable"
+    },
+    "github_activity": {
+      "last_updated": "2026-12-08T00:36:08.900794Z",
+      "limitation": "Repository statistics may be computed asynchronously by GitHub.",
+      "message": "Access not configured",
+      "source_url": "https://api.github.com/repos/your-org/your-repo/stats/participation",
+      "status": "unavailable"
+    },
+    "github_governance": {
+      "last_updated": "2026-12-08T00:36:08.900804Z",
+      "limitation": "Branch protection, rulesets, environments, and community profile data require repository admin access.",
+      "message": "Access not configured",
+      "source_url": "https://api.github.com/repos/your-org/your-repo/community/profile",
+      "status": "unavailable"
+    },
+    "github_security": {
+      "last_updated": "2026-12-08T00:36:08.900798Z",
+      "limitation": "Aggregated alert counts only; sensitive vulnerability details are omitted.",
+      "message": "Access not configured",
+      "source_url": "https://api.github.com/repos/your-org/your-repo/code-scanning/alerts",
+      "status": "unavailable"
+    },
+    "github_traffic": {
+      "last_updated": "2026-12-08T00:36:08.900788Z",
+      "limitation": "Requires repository traffic permissions; implementation is credential-gated.",
+      "message": "Access not configured",
+      "source_url": "https://api.github.com/repos/your-org/your-repo/traffic",
+      "status": "unavailable"
+    },
+    "openalex": {
+      "last_updated": "2026-12-08T00:36:08.900784Z",
+      "limitation": "OpenAlex citation counts can lag publisher and Crossref updates.",
+      "message": "Access not configured",
+      "source_url": "https://openalex.org/doi:None",
+      "status": "unavailable"
+    },
+    "openssf_scorecard": {
+      "last_updated": "2026-12-08T00:36:09.095200Z",
+      "limitation": "OpenSSF Scorecard evaluates the top 1M GitHub projects; repos outside this set may not have scores.",
+      "message": "No OpenSSF Scorecard result was found for this repository.",
+      "source_url": "https://scorecard.dev/viewer/?uri=github.com/your-org/your-repo",
+      "status": "unavailable"
+    },
+    "package_adoption": {
+      "last_updated": "2026-12-08T00:36:09.095240Z",
+      "limitation": "Checks Spack, conda-forge, PyPI, and ecosyste.ms for package registry presence.",
+      "message": "Access not configured",
+      "source_url": "https://packages.ecosyste.ms/api/v1/packages/lookup?repository_url=https://github.com/your-org/your-repo",
+      "status": "unavailable"
+    },
+    "readthedocs": {
+      "last_updated": "2026-12-08T00:36:08.900807Z",
+      "limitation": "Enable sources.readthedocs to collect native RTD analytics.",
+      "message": "Access not configured",
+      "source_url": "https://docs.example.org/",
+      "status": "unavailable"
+    },
+    "snapshots": {
+      "last_updated": "2026-12-08T00:36:09.095272Z",
+      "limitation": "Stores only cumulative metrics that cannot be reconstructed from issue, PR or release timestamps.",
+      "message": null,
+      "source_url": null,
+      "status": "unavailable"
+    },
+    "zenodo": {
+      "last_updated": "2026-12-08T00:36:08.900778Z",
+      "limitation": "Zenodo statistics are cumulative public record totals.",
+      "message": "Access not configured",
+      "source_url": "",
+      "status": "unavailable"
+    }
+  },
+  "summary": {
+    "adoption_found_count": null,
+    "bus_factor": null,
+    "citation_count": null,
+    "documentation_no_result_search_count": null,
+    "documentation_not_found_count": null,
+    "documentation_page_hits": null,
+    "documentation_search_count": null,
+    "documentation_visitors": null,
+    "forks": null,
+    "github_commits_last_4w": null,
+    "github_commits_last_52w": null,
+    "github_open_security_alerts": null,
+    "github_traffic_clones": null,
+    "github_traffic_clones_unique": null,
+    "github_traffic_views": null,
+    "github_traffic_views_unique": null,
+    "latest_release_age_days": null,
+    "openssf_score": null,
+    "readthedocs_no_result_search_count": null,
+    "readthedocs_not_found_count": null,
+    "readthedocs_search_total": null,
+    "readthedocs_views": null,
+    "release_cadence_stddev_days": null,
+    "stars": null,
+    "total_releases": null,
+    "unique_contributors": null,
+    "watchers": null,
+    "zenodo_downloads": null,
+    "zenodo_views": null
+  },
+  "trends": {}
+}
