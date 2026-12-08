@@ -30,7 +30,8 @@ export default defineConfig({
       input: {
         index: resolve(root, 'index.html'),
         settings: resolve(root, 'settings.html'),
-        report: resolve(root, 'report.html')
+        report: resolve(root, 'report.html'),
+        embed: resolve(root, 'embed.html')
       }
     }
   }

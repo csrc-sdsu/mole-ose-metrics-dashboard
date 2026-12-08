@@ -1446,3 +1446,33 @@ select option { background: #16171c; color: var(--fg-default); }
 .checklist-icon { font-size: 1.2em; font-weight: 700; flex-shrink: 0; }
 .check-present .checklist-icon { color: var(--success); }
 .check-absent .checklist-icon { color: var(--danger); }
+
+.growth-definitions dl {
+  margin: 0;
+}
+
+.growth-definitions dt {
+  margin-top: 14px;
+  color: var(--fg-default);
+  font-weight: 600;
+}
+
+.growth-definitions dt:first-child {
+  margin-top: 0;
+}
+
+.growth-definitions dd {
+  margin: 4px 0 0;
+  color: var(--fg-muted);
+  line-height: 1.45;
+}
+
+.growth-history-section {
+  margin-top: 24px;
+}
+
+@media (max-width: 800px) {
+  .growth-history-section .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}

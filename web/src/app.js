@@ -1494,7 +1494,10 @@ const chartInstances = new Map();
 
 function chart(id, config) {
   const canvas = document.getElementById(id);
-  if (!canvas) return null;
+  if (!canvas) {
+    console.warn(`Canvas not found for chart: ${id}`);
+    return null;
+  }
   const existing = chartInstances.get(id);
   if (existing) existing.destroy();
   canvas.setAttribute('aria-label', config.options?.plugins?.title?.text || id);
@@ -1695,12 +1698,14 @@ function chartPlugins(data, title, periodId = activePeriodId(data), customRange 
     title: { display: true, text: title, color: cssVar('--fg-default'), font: { size: 14, weight: 600 } },
     subtitle: { display: true, text: subtitleText, color: cssVar('--fg-subtle'), font: { size: 12 } },
     tooltip: {
-      backgroundColor: cssVar('--fg-default'),
-      titleColor: cssVar('--fg-on-emphasis'),
-      bodyColor: cssVar('--fg-on-emphasis'),
+      backgroundColor: '#1f2937',
+      titleColor: '#ffffff',
+      bodyColor: '#ffffff',
+      borderColor: '#4b5563',
+      borderWidth: 1,
       cornerRadius: 6,
-      padding: 8,
-      boxPadding: 4,
+      padding: 10,
+      boxPadding: 4
     }
   };
 }
@@ -2139,7 +2144,8 @@ function mountGrowthCitationCharts(data) {
       scales: chartScales()
     }
   });
-  renderSnapshotTrend(data);
+  renderGithubTrend(data);
+  renderImpactTrend(data);
   renderReleaseChart(data, periodId);
 }
 
@@ -2796,47 +2802,195 @@ function renderRtdDocs(host, data) {
   }
 }
 
-function renderSnapshotTrend(data) {
+function renderTrendChart(data, chartId, title, metricDefinitions) {
   const trends = data.snapshots?.trends || {};
-  const panel = document.getElementById('snapshotTrendChart')?.closest('.panel');
-  const container = document.getElementById('snapshotTrendChart')?.closest('.chart-container');
-  if (!(trends.dates || []).length || trends.dates.length < 2) {
-    if (panel) {
-      panel.style.display = '';
-      container?.setAttribute('hidden', '');
-      let msg = panel.querySelector('[data-snapshot-empty]');
-      if (!msg) {
-        msg = element('p', {
+  const canvas = document.getElementById(chartId);
+  const panel = canvas?.closest('.panel');
+  const container = canvas?.closest('.chart-container');
+
+  const labels = Array.isArray(trends.dates) ? trends.dates : [];
+
+  if (labels.length < 2) {
+    container?.setAttribute('hidden', '');
+
+    if (panel && !panel.querySelector('[data-trend-empty]')) {
+      panel.append(
+        element('p', {
           className: 'muted',
-          dataset: { snapshotEmpty: true },
+          dataset: { trendEmpty: true },
           textContent: 'Growth history requires at least two historical snapshots.'
-        });
-        panel.append(msg);
-      }
+        })
+      );
     }
+
     return;
   }
-  panel?.querySelector('[data-snapshot-empty]')?.remove();
+
+  const valuesFor = (key) => {
+    const values = Array.isArray(trends[key]) ? trends[key] : [];
+
+    return labels.map((_, index) => {
+      const value = values[index];
+
+      if (value === null || value === undefined || value === '') {
+        return null;
+      }
+
+      const numericValue = Number(value);
+
+      return Number.isFinite(numericValue) ? numericValue : null;
+    });
+  };
+
+  const datasets = metricDefinitions.map((metric) => ({
+    label: metric.label,
+    data: valuesFor(metric.key),
+    borderColor: chartColor(metric.color),
+    backgroundColor: chartColor(metric.color),
+    borderWidth: 2,
+    pointRadius: 4,
+    pointHoverRadius: 7,
+    pointHitRadius: 14,
+    tension: 0.25,
+    spanGaps: false
+  }));
+
+  const allValues = datasets
+    .flatMap((dataset) => dataset.data)
+    .filter((value) => Number.isFinite(value));
+
+  const maximumValue = Math.max(...allValues, 1);
+  const yAxisMaximum = Math.ceil(maximumValue * 1.1);
+
+  const plugins = chartPlugins(data, title);
+
+  panel?.querySelector('[data-trend-empty]')?.remove();
   container?.removeAttribute('hidden');
-  chart('snapshotTrendChart', {
+
+  chart(chartId, {
     type: 'line',
+
     data: {
-      labels: trends.dates,
-      datasets: [
-        { label: 'Zenodo downloads', data: trends.zenodo_downloads || [], borderColor: chartColor('blue') },
-        { label: 'Citations', data: trends.citation_count || [], borderColor: chartColor('green') },
-        { label: 'Documentation visitors', data: trends.documentation_visitors || trends.readthedocs_views || [], borderColor: chartColor('orange') },
-        { label: 'GitHub views (14d)', data: trends.github_traffic_views || [], borderColor: chartColor('teal') },
-        { label: 'GitHub clones (14d)', data: trends.github_traffic_clones || [], borderColor: chartColor('magenta') }
-      ]
+      labels,
+      datasets
     },
+
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      plugins: chartPlugins(data, 'Cumulative impact trend'),
-      scales: chartScales()
+
+      interaction: {
+        mode: 'index',
+        intersect: false
+      },
+
+      plugins: {
+        ...plugins,
+
+        tooltip: {
+          ...plugins.tooltip,
+          enabled: true,
+          mode: 'index',
+          intersect: false,
+
+          callbacks: {
+            label(context) {
+              const value = context.raw;
+
+              if (value === null || value === undefined) {
+                return `${context.dataset.label}: Unavailable`;
+              }
+
+              return `${context.dataset.label}: ${Number(value).toLocaleString()}`;
+            }
+          }
+        }
+      },
+
+      scales: {
+        x: {
+          grid: {
+            display: false
+          },
+
+          ticks: {
+            color: cssVar('--fg-muted'),
+            maxRotation: 45,
+            minRotation: 45
+          }
+        },
+
+        y: {
+          beginAtZero: true,
+          max: yAxisMaximum,
+
+          grid: {
+            color: cssVar('--border-subtle')
+          },
+
+          ticks: {
+            color: cssVar('--fg-muted'),
+            maxTicksLimit: 6,
+
+            callback(value) {
+              return Number(value).toLocaleString();
+            }
+          }
+        }
+      }
     }
   });
+}
+
+function renderGithubTrend(data) {
+  renderTrendChart(
+    data,
+    'githubTrendChart',
+    'GitHub activity',
+    [
+      {
+        key: 'github_traffic_views',
+        label: 'GitHub views (14d)',
+        color: 'teal'
+      },
+      {
+        key: 'github_traffic_clones',
+        label: 'GitHub clones (14d)',
+        color: 'magenta'
+      }
+    ]
+  );
+}
+
+function renderImpactTrend(data) {
+  renderTrendChart(
+    data,
+    'impactTrendChart',
+    'Impact and adoption',
+    [
+      {
+        key: 'zenodo_downloads',
+        label: 'Zenodo downloads',
+        color: 'blue'
+      },
+      {
+        key: 'citation_count',
+        label: 'Citations',
+        color: 'green'
+      },
+      {
+        key: 'documentation_visitors',
+        label: 'Documentation visitors',
+        color: 'orange'
+      }
+    ]
+  );
+}
+
+function renderEmbed(data) {
+  renderGithubTrend(data);
+  renderImpactTrend(data);
+  document.body.dataset.embedReady = 'true';
 }
 
 function renderCiReliability(data) {
@@ -3242,6 +3396,10 @@ loadData()
       initChartPeriodSelectors(dashboardData);
       renderDashboard(dashboardData);
       initSectionNav(dashboardData);
+    }
+
+    if (page === 'embed') {
+      renderEmbed(dashboardData);
     }
 
     if (page === 'settings') {
