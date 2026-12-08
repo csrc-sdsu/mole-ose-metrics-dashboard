@@ -14,8 +14,8 @@
         document.documentElement.dataset.theme = t;
       })();
     </script>
-    <script type="module" crossorigin src="/mole-ose-metrics-dashboard/assets/app-D0rAnWRp.js"></script>
-    <link rel="stylesheet" crossorigin href="/mole-ose-metrics-dashboard/assets/app-BEuIdbEG.css">
+    <script type="module" crossorigin src="/mole-ose-metrics-dashboard/assets/app-Dayl1hUO.js"></script>
+    <link rel="stylesheet" crossorigin href="/mole-ose-metrics-dashboard/assets/app-CxgQxLi8.css">
   </head>
   <body data-page="dashboard">
     <main class="shell">
@@ -315,12 +315,47 @@
               </div>
               <p class="chart-summary" data-chart-summary="citationChart"></p>
             </article>
-            <article class="panel col-4">
-              <h3>Growth history</h3>
-              <div class="chart-container chart-container-sm">
-                <canvas id="snapshotTrendChart"></canvas>
-              </div>
+            <article class="panel col-4 growth-definitions">
+              <h3>Understanding the growth metrics</h3>
+
+              <dl>
+                <dt>GitHub views (14d)</dt>
+                <dd>Views of MOLE repository pages during the last 14 days.</dd>
+
+                <dt>GitHub clones (14d)</dt>
+                <dd>Times the MOLE repository was copied during the last 14 days.</dd>
+
+                <dt>Zenodo downloads</dt>
+                <dd>MOLE research or software files downloaded from Zenodo.</dd>
+
+                <dt>Citations</dt>
+                <dd>Scholarly works that reference MOLE.</dd>
+
+                <dt>Documentation visitors</dt>
+                <dd>Visits to the MOLE documentation website.</dd>
+              </dl>
             </article>
+          </div>
+          <div class="growth-history-section">
+            <h3 class="domain-heading">Growth history</h3>
+
+            <div class="dashboard-grid">
+              <article class="panel col-6">
+                <h3>GitHub activity</h3>
+
+                <div class="chart-container chart-container-sm">
+                  <canvas id="githubTrendChart"></canvas>
+                </div>
+              </article>
+
+              <article class="panel col-6">
+                <h3>Impact and adoption</h3>
+
+                <div class="chart-container chart-container-sm">
+                  <canvas id="impactTrendChart"></canvas>
+                </div>
+              </article>
+            </div>
           </div>
           <h3 class="domain-heading">Release delivery</h3>
           <div class="dashboard-grid" data-releases-subsection>
