@@ -1,6 +1,6 @@
 {
   "collection": {
-    "collected_at": "2026-12-15T07:46:26+00:00",
+    "collected_at": "2026-12-21T18:31:25+00:00",
     "exports": [
       "traffic_200",
       "traffic_404",
@@ -14,30 +14,6 @@
   "daily_no_result_searches": [],
   "daily_searches": [],
   "daily_views": [
-    {
-      "date": "2026-09-16",
-      "views": 11
-    },
-    {
-      "date": "2026-09-17",
-      "views": 20
-    },
-    {
-      "date": "2026-09-18",
-      "views": 7
-    },
-    {
-      "date": "2026-09-19",
-      "views": 30
-    },
-    {
-      "date": "2026-09-20",
-      "views": 37
-    },
-    {
-      "date": "2026-09-21",
-      "views": 62
-    },
     {
       "date": "2026-09-22",
       "views": 44
@@ -376,7 +352,31 @@
     },
     {
       "date": "2026-12-15",
-      "views": 5
+      "views": 22
+    },
+    {
+      "date": "2026-12-16",
+      "views": 8
+    },
+    {
+      "date": "2026-12-17",
+      "views": 20
+    },
+    {
+      "date": "2026-12-18",
+      "views": 33
+    },
+    {
+      "date": "2026-12-19",
+      "views": 33
+    },
+    {
+      "date": "2026-12-20",
+      "views": 17
+    },
+    {
+      "date": "2026-12-21",
+      "views": 14
     }
   ],
   "history": {
@@ -572,12 +572,20 @@
         "not_found_count": 198,
         "search_total": 0,
         "views_total": 3594
+      },
+      {
+        "collected_at": "2026-12-21T18:31:25+00:00",
+        "date": "2026-12-21",
+        "no_result_search_count": 0,
+        "not_found_count": 279,
+        "search_total": 0,
+        "views_total": 3569
       }
     ],
     "schema_version": 1
   },
   "no_result_search_count": 0,
-  "not_found_count": 198,
+  "not_found_count": 279,
   "not_found_pages": [
     {
       "path": "/intros/contributing_wrapper.html",
@@ -645,6 +653,21 @@
       "views": 2
     },
     {
+      "path": "/examples/1D/Elliptic1D-Periodic-BC.html",
+      "version": "docs-fix-ose-org-images-222",
+      "views": 2
+    },
+    {
+      "path": "/examples/1D/Elliptic1D.html",
+      "version": "docs-fix-ose-org-images-222",
+      "views": 2
+    },
+    {
+      "path": "/examples/2D/Elliptic2D-X-Periodic-Y-Dirichlet.html",
+      "version": "main",
+      "views": 2
+    },
+    {
       "path": "/examples/3D/Convection-Diffusion.html",
       "version": "docs-fix-ose-org-images-2.0",
       "views": 2
@@ -655,29 +678,14 @@
       "views": 2
     },
     {
-      "path": "/index.html",
-      "version": "latest",
-      "views": 2
-    },
-    {
-      "path": "/intros/the-voting-system",
-      "version": "docs-fix-ose-org-images-2.0",
-      "views": 2
-    },
-    {
-      "path": "/CITATION.cff",
-      "version": "docs-fix-ose-org-images-2.0",
-      "views": 1
-    },
-    {
-      "path": "/CITATION.cff",
-      "version": "docs-fix-ose-org-images-2.0",
-      "views": 1
-    },
-    {
-      "path": "/CITATION.cff",
+      "path": "/examples/Elliptic/Elliptic2D-Curv-Periodic.html",
       "version": "main",
-      "views": 1
+      "views": 2
+    },
+    {
+      "path": "/examples/Elliptic/Elliptic2D-Nodal-Curv.html",
+      "version": "docs-fix-ose-org-images-222",
+      "views": 2
     }
   ],
   "provenance": {
@@ -721,11 +729,6 @@
       "path": "/api/cpp/operators.html",
       "version": "main",
       "views": 17
-    },
-    {
-      "path": "/examples/Sturm-Liouville/Helmholtz.html",
-      "version": "main",
-      "views": 15
     },
     {
       "path": "/examples/Elliptic/1D/Elliptic1D.html",
@@ -786,8 +789,13 @@
       "path": "/examples/Time-Integrators/RK4.html",
       "version": "main",
       "views": 8
+    },
+    {
+      "path": "/index.html",
+      "version": "main",
+      "views": 8
     }
   ],
-  "unique_pages": 221,
-  "views_total": 3594
+  "unique_pages": 227,
+  "views_total": 3569
 }
