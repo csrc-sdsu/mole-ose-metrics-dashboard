@@ -1,6 +1,6 @@
 {
   "collection": {
-    "collected_at": "2026-12-21T18:31:25+00:00",
+    "collected_at": "2026-12-21T19:52:12+00:00",
     "exports": [
       "traffic_200",
       "traffic_404",
@@ -575,6 +575,14 @@
       },
       {
         "collected_at": "2026-12-21T18:31:25+00:00",
+        "date": "2026-12-21",
+        "no_result_search_count": 0,
+        "not_found_count": 279,
+        "search_total": 0,
+        "views_total": 3569
+      },
+      {
+        "collected_at": "2026-12-21T19:52:12+00:00",
         "date": "2026-12-21",
         "no_result_search_count": 0,
         "not_found_count": 279,
