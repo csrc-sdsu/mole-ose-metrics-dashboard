@@ -207,6 +207,14 @@
       "not_found_count": 279,
       "search_total": 0,
       "views_total": 3569
+    },
+    {
+      "collected_at": "2026-12-28T20:55:04+00:00",
+      "date": "2026-12-28",
+      "no_result_search_count": 0,
+      "not_found_count": 358,
+      "search_total": 0,
+      "views_total": 3442
     }
   ],
   "schema_version": 1
