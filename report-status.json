@@ -1,9 +1,9 @@
 {
   "available": true,
   "path": "reports/latest.pdf",
-  "generated_at": "2026-11-01T16:55:06.688Z",
+  "generated_at": "2027-01-01T18:29:15.400Z",
   "project_id": "mole",
   "environment": "production",
-  "build_id": "41328583247-1",
-  "size_bytes": 85480
+  "build_id": "53180300128-1",
+  "size_bytes": 84506
 }
